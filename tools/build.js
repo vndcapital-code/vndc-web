@@ -13,7 +13,7 @@ const css=fs.readFileSync(path.join(__dirname,'style.css'),'utf8')+`
 .menu a:hover{background:var(--ice2);color:var(--n6)}
 @media(max-width:980px){.menu{display:block}}
 .login{min-height:40px;padding:0 18px;margin-left:8px}
-@media(max-width:980px){.login{display:none}}
+@media(max-width:980px){.bar a.login{display:none!important}}
 .hero h1 .tag{display:flex;width:fit-content;font-family:"Be Vietnam Pro",sans-serif;font-weight:500;font-size:15px;line-height:1.4}
 `;
 const C={name:'VND Capital',legal:'CÔNG TY TNHH VND CAPITAL',alt:'Công ty TNHH VND Capital',tax:'0202358493',tel:'078 555 2222',telI:'+84785552222',zalo:'https://zalo.me/0785552222',mail:'vndc@622.vn',addr:'Thôn Đồng Cống, xã Tiên Lãng, TP Hải Phòng, Việt Nam',map:'https://maps.app.goo.gl/6nGricVMWRvwvsn68',rep:'Vũ Ngọc Dầu'};
@@ -62,7 +62,7 @@ function head({title,desc,canon,ld,img='/img/og-vnd-capital.png'}){return `<!DOC
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=${require("crypto").createHash("md5").update(css).digest("hex").slice(0,8)}">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':ld}).replace(/</g,'\\u003c')}</script>
 </head>
 <body>
