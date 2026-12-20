@@ -8,7 +8,7 @@ const css=fs.readFileSync(path.join(__dirname,'style.css'),'utf8')+`
 .menu summary{list-style:none;cursor:pointer;min-height:44px;min-width:44px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:6px;color:var(--n8)}
 .menu summary::-webkit-details-marker{display:none}
 .menu summary svg{width:22px;height:22px}
-.menu div{position:absolute;right:0;top:52px;background:#fff;border:1px solid var(--rule);border-radius:10px;box-shadow:var(--sh);min-width:220px;padding:8px;display:grid}
+.menu div{position:absolute;right:0;top:50px;background:#fff;border:1px solid var(--rule);border-radius:10px;box-shadow:var(--sh);min-width:220px;padding:8px;display:grid}
 .menu a{text-decoration:none;font-weight:600;padding:12px 14px;border-radius:6px}
 .menu a:hover{background:var(--ice2);color:var(--n6)}
 @media(max-width:980px){.menu{display:block}}
