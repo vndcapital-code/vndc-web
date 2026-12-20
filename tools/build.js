@@ -103,7 +103,7 @@ const home=head({title:'VND Capital | Công ty TNHH VND Capital, đầu tư và 
     ${arcs(640)}
     <div class="wrap">
       <div>
-        <h1><span class="tag"><i></i>Công ty TNHH VND Capital</span>Dám nghĩ khác, để thay đổi thế giới</h1>
+        <h1><span class="tag"><i></i>Công ty TNHH VND Capital</span>Kiến tạo giá trị bền vững, vượt thời gian</h1>
         <p class="lead">VND Capital đầu tư, nắm giữ tài sản và trực tiếp vận hành các mảng vận tải, nội thất, xây dựng, phần mềm, bất động sản và tư vấn quản lý.</p>
         <div class="cta">
           <a class="btn b-w" href="#linh-vuc">Khám phá lĩnh vực</a>
