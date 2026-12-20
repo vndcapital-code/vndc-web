@@ -12,7 +12,7 @@ const css=fs.readFileSync(path.join(__dirname,'style.css'),'utf8')+`
 .menu a{text-decoration:none;font-weight:600;padding:12px 14px;border-radius:6px}
 .menu a:hover{background:var(--ice2);color:var(--n6)}
 @media(max-width:980px){.menu{display:block}}
-h1 .tag{display:flex;font-family:"Be Vietnam Pro",sans-serif;font-weight:500;font-size:15px;line-height:1.4}
+.hero h1 .tag{display:flex;width:fit-content;font-family:"Be Vietnam Pro",sans-serif;font-weight:500;font-size:15px;line-height:1.4}
 `;
 const C={name:'VND Capital',legal:'CÔNG TY TNHH VND CAPITAL',alt:'Công ty TNHH VND Capital',tax:'0202358493',tel:'078 555 2222',telI:'+84785552222',zalo:'https://zalo.me/0785552222',mail:'vndc@622.vn',addr:'Thôn Đồng Cống, xã Tiên Lãng, TP Hải Phòng, Việt Nam',map:'https://maps.app.goo.gl/6nGricVMWRvwvsn68',rep:'Vũ Ngọc Dầu'};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
