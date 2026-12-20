@@ -13,8 +13,7 @@ const css=fs.readFileSync(path.join(__dirname,'style.css'),'utf8')+`
 .menu a:hover{background:var(--ice2);color:var(--n6)}
 @media(max-width:980px){.menu{display:block}}
 .login{min-height:40px;padding:0 18px;margin-left:8px}
-@media(max-width:980px){.login{margin-left:auto}.menu{margin-left:10px}}
-@media(max-width:420px){.login{padding:0 12px;font-size:14px}}
+@media(max-width:980px){.login{display:none}}
 .hero h1 .tag{display:flex;width:fit-content;font-family:"Be Vietnam Pro",sans-serif;font-weight:500;font-size:15px;line-height:1.4}
 `;
 const C={name:'VND Capital',legal:'CÔNG TY TNHH VND CAPITAL',alt:'Công ty TNHH VND Capital',tax:'0202358493',tel:'078 555 2222',telI:'+84785552222',zalo:'https://zalo.me/0785552222',mail:'vndc@622.vn',addr:'Thôn Đồng Cống, xã Tiên Lãng, TP Hải Phòng, Việt Nam',map:'https://maps.app.goo.gl/6nGricVMWRvwvsn68',rep:'Vũ Ngọc Dầu'};
@@ -74,7 +73,7 @@ const header=`<header>
     <a class="brand" href="/" aria-label="VND Capital, trang chủ"><img src="/img/logo-day-du.png" alt="Công ty TNHH VND Capital" width="1006" height="353"></a>
     <nav aria-label="Mục chính"><a href="/">Trang chủ</a>${links.map(l=>`<a href="${l[0]}">${l[1]}</a>`).join('')}</nav>
     <a class="btn b-pri login" href="https://vndcapital-code.github.io/vnd-viec/" rel="noopener">Đăng nhập</a>
-    <details class="menu"><summary aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="/">Trang chủ</a>${links.map(l=>`<a href="${l[0]}">${l[1]}</a>`).join('')}<a href="https://vndcapital-code.github.io/vnd-viec/" rel="noopener">Đăng nhập nhân viên</a></div></details>
+    <details class="menu"><summary aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="/">Trang chủ</a>${links.map(l=>`<a href="${l[0]}">${l[1]}</a>`).join('')}<a href="https://vndcapital-code.github.io/vnd-viec/" rel="noopener">Đăng nhập</a></div></details>
   </div>
 </header>
 `;
