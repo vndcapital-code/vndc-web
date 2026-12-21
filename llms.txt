@@ -11,11 +11,11 @@
 - Email: vndc@622.vn
 
 ## Lĩnh vực hoạt động
-- [Đầu tư & nắm giữ tài sản](https://vndc.622.vn/dau-tu-nam-giu-tai-san/): Góp vốn, nắm giữ cổ phần và đầu tư vào công ty khởi nghiệp.
+- [Đầu tư & quản lý đầu tư](https://vndc.622.vn/dau-tu-nam-giu-tai-san/): Góp vốn, nắm giữ cổ phần, đầu tư khởi nghiệp và quản lý danh mục đầu tư của công ty.
 - [Cho thuê xe tải, xe container](https://vndc.622.vn/cho-thue-xe-tai-xe-container/): Thuê xe tải, đầu kéo container và chở hàng hóa đường bộ.
 - [VND Home · Thiết kế thi công nội thất](https://vndc.622.vn/vnd-home-thiet-ke-thi-cong-noi-that/): Thiết kế, sản xuất và lắp đặt nội thất nhà ở, căn hộ, văn phòng.
 - [Kiến Trúc VND · Thiết kế, thi công xây dựng](https://vndc.622.vn/kien-truc-vnd-thiet-ke-thi-cong-xay-dung/): Thiết kế kiến trúc và thi công xây dựng nhà ở, công trình.
-- [Viết phần mềm theo yêu cầu](https://vndc.622.vn/viet-phan-mem-theo-yeu-cau/): Web quản lý, ứng dụng và công cụ tự động hóa cho doanh nghiệp.
+- [Viết phần mềm theo yêu cầu](https://vndc.622.vn/viet-phan-mem-theo-yeu-cau/): Viết phần mềm quản lý, làm web, ứng dụng và công cụ tự động hóa theo yêu cầu doanh nghiệp.
 - [Kinh doanh bất động sản](https://vndc.622.vn/kinh-doanh-bat-dong-san/): Mua bán, cho thuê nhà, căn hộ, đất thuộc sở hữu hoặc đi thuê.
 - [Tư vấn quản lý](https://vndc.622.vn/tu-van-quan-ly/): Tư vấn vận hành, quy trình và kinh doanh online cho doanh nghiệp.
 - [Cho thuê máy móc, thiết bị](https://vndc.622.vn/cho-thue-may-moc-thiet-bi/): Cho thuê máy móc, thiết bị và đồ dùng hữu hình khác.

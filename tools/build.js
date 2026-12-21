@@ -14,9 +14,14 @@ const css=fs.readFileSync(path.join(__dirname,'style.css'),'utf8')+`
 @media(max-width:980px){.menu{display:block}}
 .login{min-height:40px;padding:0 18px;margin-left:8px}
 @media(max-width:980px){.bar a.login{display:none!important}}
+.more{margin-top:28px;max-width:820px;display:grid;gap:12px;color:var(--mute);font-size:16px;line-height:1.7}
+.faq{margin-top:28px;display:grid;gap:12px;max-width:880px}
+.faq details{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:0 20px}
+.faq summary{cursor:pointer;font-weight:600;padding:16px 0;color:var(--n8)}
+.faq p{color:var(--mute);padding:0 0 16px;line-height:1.7}
 .hero h1 .tag{display:flex;width:fit-content;font-family:"Be Vietnam Pro",sans-serif;font-weight:500;font-size:15px;line-height:1.4}
 `;
-const C={name:'VND Capital',legal:'CÔNG TY TNHH VND CAPITAL',alt:'Công ty TNHH VND Capital',tax:'0202358493',tel:'078 555 2222',telI:'+84785552222',zalo:'https://zalo.me/0785552222',mail:'vndc@622.vn',addr:'Thôn Đồng Cống, xã Tiên Lãng, TP Hải Phòng, Việt Nam',map:'https://maps.app.goo.gl/6nGricVMWRvwvsn68',rep:'Vũ Ngọc Dầu'};
+const C={name:'VND Capital',legal:'CÔNG TY TNHH VND CAPITAL',alt:'Công ty TNHH VND Capital',tax:'0202358493',tel:'078 555 2222',telI:'+84785552222',zalo:'https://zalo.me/0785552222',mail:'vndc@622.vn',addr:'Thôn Đồng Cống, xã Tiên Lãng, TP Hải Phòng, Việt Nam',map:'https://maps.app.goo.gl/qaU4WB8WgZWLLpEUA',cid:'https://www.google.com/maps?cid=10197360440022860017',rep:'Vũ Ngọc Dầu'};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const short=t=>t.split(' · ')[0];
 const url=x=>`/${x.slug}/`;
@@ -25,14 +30,16 @@ const mailI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pa
 const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.2 3 3 6-6.4"/></svg>';
 const arcs=(h)=>`<svg class="arcs" viewBox="0 0 1440 ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-linecap="round"><circle cx="1180" cy="${h/2}" r="420" stroke-opacity=".07" stroke-width="60"/><circle cx="1180" cy="${h/2}" r="300" stroke-opacity=".06" stroke-width="2"/><path d="M-40 ${h-120} C 300 ${h-300} 700 ${h-60} 1000 ${h-220} S 1300 ${h-260} 1500 ${h-340}" stroke-opacity=".07" stroke-width="2"/></g></svg>`;
 
-const org={'@type':'Organization','@id':BASE+'/#org',name:C.name,alternateName:['VND CAPITAL',C.alt,C.legal],legalName:C.legal,url:BASE+'/',logo:{'@type':'ImageObject',url:BASE+'/img/logo-vuong-512.png',width:512,height:512},image:BASE+'/img/og-vnd-capital.png',taxID:C.tax,vatID:C.tax,email:C.mail,telephone:C.telI,
+const org={'@type':['Organization','LocalBusiness'],'@id':BASE+'/#org',name:C.name,alternateName:['VNDC','VND','VNDCapital','VND CAPITAL',C.alt,C.legal],legalName:C.legal,url:BASE+'/',logo:{'@type':'ImageObject',url:BASE+'/img/logo-vuong-512.png',width:512,height:512},image:BASE+'/img/og-vnd-capital.png',taxID:C.tax,vatID:C.tax,email:C.mail,telephone:C.telI,
  address:{'@type':'PostalAddress',streetAddress:'Thôn Đồng Cống, xã Tiên Lãng',addressLocality:'Hải Phòng',addressCountry:'VN'},
  hasMap:C.map,
+ geo:{'@type':'GeoCoordinates',latitude:20.7244072,longitude:106.5436669},
+ sameAs:[C.cid,'https://vndhome.622.vn/'],
  employee:{'@type':'Person',name:C.rep,jobTitle:'Chủ tịch'},
  contactPoint:{'@type':'ContactPoint',telephone:C.telI,email:C.mail,contactType:'customer service',availableLanguage:['vi','en']},
  subOrganization:[{'@type':'Organization',name:'VND Home',url:'https://vndhome.622.vn/'},{'@type':'Organization',name:'Kiến Trúc VND'}],
- knowsAbout:S.map(x=>short(x.t)),
- description:'Công ty TNHH VND Capital (VND CAPITAL) đầu tư, nắm giữ tài sản và vận hành đa lĩnh vực: vận tải, nội thất, xây dựng, phần mềm, bất động sản, tư vấn quản lý, cho thuê máy móc thiết bị.'};
+ knowsAbout:[...S.map(x=>short(x.t)),'Quản lý đầu tư','Đầu tư khởi nghiệp','Phần mềm quản lý doanh nghiệp'],
+ description:'Công ty TNHH VND Capital (VND CAPITAL, VNDC) đầu tư, quản lý đầu tư, nắm giữ tài sản và vận hành đa lĩnh vực: viết phần mềm, vận tải, nội thất, xây dựng, phần mềm, bất động sản, tư vấn quản lý, cho thuê máy móc thiết bị.'};
 
 function head({title,desc,canon,ld,img='/img/og-vnd-capital.png'}){return `<!DOCTYPE html>
 <html lang="vi">
@@ -101,8 +108,8 @@ const footer=`<footer>
 const card=x=>`<a class="card" href="${url(x)}"><div class="pic">${scene(x.id)}</div><div class="bd"><h3>${x.t}</h3><p>${x.s}</p><span class="lk">Tìm hiểu thêm →</span></div></a>`;
 
 // ---------- trang chủ
-const homeDesc='Công ty TNHH VND Capital (VND CAPITAL), MSDN 0202358493: đầu tư và nắm giữ tài sản, cho thuê xe tải, xe container, nội thất VND Home, Kiến Trúc VND, phần mềm, bất động sản, tư vấn quản lý.';
-const home=head({title:'VND Capital | Công ty TNHH VND Capital, đầu tư và vận hành đa lĩnh vực',desc:homeDesc,canon:'/',ld:[org,{'@type':'WebSite','@id':BASE+'/#web',name:'VND Capital',alternateName:'Công ty TNHH VND Capital',url:BASE+'/',inLanguage:'vi',publisher:{'@id':BASE+'/#org'}},{'@type':'ItemList',name:'Lĩnh vực hoạt động của VND Capital',itemListElement:S.map((x,i)=>({'@type':'ListItem',position:i+1,name:short(x.t),url:BASE+url(x)}))}]})+header+`<main>
+const homeDesc='VND Capital (VNDC), Công ty TNHH VND Capital, MSDN 0202358493: đầu tư và quản lý đầu tư, viết phần mềm theo yêu cầu, cho thuê xe tải, xe container, nội thất VND Home, Kiến Trúc VND, bất động sản, tư vấn quản lý.';
+const home=head({title:'VND Capital (VNDC) | Công ty TNHH VND Capital: đầu tư, quản lý đầu tư, phần mềm',desc:homeDesc,canon:'/',ld:[org,{'@type':'WebSite','@id':BASE+'/#web',name:'VND Capital',alternateName:['VNDC','VNDCapital','Công ty TNHH VND Capital'],url:BASE+'/',inLanguage:'vi',publisher:{'@id':BASE+'/#org'}},{'@type':'ItemList',name:'Lĩnh vực hoạt động của VND Capital',itemListElement:S.map((x,i)=>({'@type':'ListItem',position:i+1,name:short(x.t),url:BASE+url(x)}))}]})+header+`<main>
   <section class="hero" id="trang-chu">
     ${arcs(640)}
     <div class="wrap">
@@ -136,7 +143,7 @@ const home=head({title:'VND Capital | Công ty TNHH VND Capital, đầu tư và 
       <div>
         <p class="over">Về chúng tôi</p>
         <h2>Về VND Capital</h2>
-        <p class="lead" style="margin-top:16px">Công ty TNHH VND Capital (VND CAPITAL) đầu tư, góp vốn và nắm giữ tài sản, đồng thời trực tiếp vận hành các mảng kinh doanh của mình.</p>
+        <p class="lead" style="margin-top:16px">Công ty TNHH VND Capital (tên viết tắt VND CAPITAL, thường gọi là VNDC hay VNDCapital) đầu tư, góp vốn, quản lý đầu tư và nắm giữ tài sản, đồng thời trực tiếp vận hành các mảng kinh doanh của mình, trong đó có viết phần mềm theo yêu cầu cho doanh nghiệp.</p>
         <p class="lead">Mỗi lĩnh vực có thương hiệu và đầu mối riêng, như VND Home cho nội thất và Kiến Trúc VND cho thiết kế, thi công xây dựng.</p>
         <div class="vals">
           <div><b>Minh bạch</b><span>Hợp đồng và báo giá rõ ràng trước khi làm.</span></div>
@@ -177,9 +184,10 @@ const files={'index.html':home};
 // ---------- trang chi tiết
 for(const x of S){
   const others=S.filter(s=>s!==x).slice(0,4);
-  const title=`${x.t.replace(' · ',': ')} | VND Capital`;
+  const title=x.tt||`${x.t.replace(' · ',': ')} | VND Capital`;
   const desc=`${x.s} ${x.i}`.slice(0,155).replace(/\s\S*$/,'')+'…';
   const ld=[org,{'@type':'Service','@id':BASE+url(x)+'#service',name:x.t,description:x.i,provider:{'@id':BASE+'/#org'},areaServed:'VN',serviceType:short(x.t),url:BASE+url(x)},
+   ...(x.f?[{'@type':'FAQPage',mainEntity:x.f.map(q=>({'@type':'Question',name:q[0],acceptedAnswer:{'@type':'Answer',text:q[1]}}))}]:[]),
    {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Trang chủ',item:BASE+'/'},{'@type':'ListItem',position:2,name:'Lĩnh vực',item:BASE+'/#linh-vuc'},{'@type':'ListItem',position:3,name:short(x.t),item:BASE+url(x)}]}];
   files[x.slug+'/index.html']=head({title,desc,canon:url(x),ld})+header+`<main>
   <section class="dhero">
@@ -199,6 +207,7 @@ for(const x of S){
       <p class="over">Dịch vụ</p>
       <h2>Chúng tôi cung cấp</h2>
       <div class="svc">${x.v.map(v=>`<div>${check}<span>${v}</span></div>`).join('')}</div>
+      ${x.m?`<div class="more">${x.m.map(t=>`<p>${t}</p>`).join('')}</div>`:''}
       ${x.ext?`<div class="ext"><a class="btn b-o" href="${x.ext[1]}">${x.ext[0]} →</a></div>`:''}
     </div>
   </section>
@@ -208,7 +217,14 @@ for(const x of S){
       <h2>Các bước làm việc</h2>
       <ol class="steps">${x.p.map(p=>`<li><div><h3>${p[0]}</h3><p>${p[1]}</p></div></li>`).join('')}</ol>
     </div>
-  </section>
+  </section>${x.f?`
+  <section class="sec">
+    <div class="wrap">
+      <p class="over">Hỏi đáp</p>
+      <h2>Câu hỏi thường gặp</h2>
+      <div class="faq">${x.f.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div>
+    </div>
+  </section>`:''}
   <section class="sec">
     <div class="wrap">
       <div class="cband"><div><h3>Cần trao đổi thêm về lĩnh vực này?</h3><p>Gọi hoặc nhắn Zalo để được tư vấn trực tiếp.</p></div><div class="cta"><a class="btn b-w" href="tel:${C.telI}">Gọi ${C.tel}</a><a class="btn b-wo" href="${C.zalo}" rel="noopener">Nhắn Zalo</a></div></div>
