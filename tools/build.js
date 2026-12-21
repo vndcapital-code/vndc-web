@@ -72,8 +72,8 @@ const header=`<header>
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="VND Capital, trang chủ"><img src="/img/logo-day-du.png" alt="Công ty TNHH VND Capital" width="1006" height="353"></a>
     <nav aria-label="Mục chính"><a href="/">Trang chủ</a>${links.map(l=>`<a href="${l[0]}">${l[1]}</a>`).join('')}</nav>
-    <a class="btn b-pri login" href="https://vndcapital-code.github.io/vnd-viec/" rel="noopener">Đăng nhập</a>
-    <details class="menu"><summary aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="/">Trang chủ</a>${links.map(l=>`<a href="${l[0]}">${l[1]}</a>`).join('')}<a href="https://vndcapital-code.github.io/vnd-viec/" rel="noopener">Đăng nhập</a></div></details>
+    <a class="btn b-pri login" href="/vnd-viec/" rel="noopener">Đăng nhập</a>
+    <details class="menu"><summary aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="/">Trang chủ</a>${links.map(l=>`<a href="${l[0]}">${l[1]}</a>`).join('')}<a href="/vnd-viec/" rel="noopener">Đăng nhập</a></div></details>
   </div>
 </header>
 `;
