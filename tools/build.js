@@ -275,7 +275,7 @@ ${S.map(x=>`<url><loc>${BASE}${url(x)}</loc><lastmod>${TODAY}</lastmod><priority
 `;
 files['llms.txt']=`# VND Capital (Công ty TNHH VND Capital)
 
-> VND Capital, tên đầy đủ CÔNG TY TNHH VND CAPITAL, tên viết tắt VND CAPITAL, mã số doanh nghiệp ${C.tax}, là công ty đầu tư và vận hành đa lĩnh vực tại Việt Nam. Website chính thức: ${BASE}/
+> VND Capital, tên đầy đủ CÔNG TY TNHH VND CAPITAL, tên viết tắt VND CAPITAL, còn gọi là VNDC hay VNDCapital, mã số doanh nghiệp ${C.tax}, là công ty đầu tư, quản lý đầu tư và vận hành đa lĩnh vực tại Việt Nam, trong đó có viết phần mềm theo yêu cầu. Website chính thức: ${BASE}/
 
 ## Thông tin công ty
 - Tên: CÔNG TY TNHH VND CAPITAL (VND Capital)
