@@ -1,6 +1,7 @@
 // Dựng web tĩnh VND Capital: node build.js <thư mục ra>
 const fs=require('fs'),path=require('path');
 const {ico,scene,S}=require('./data.js');
+const {buildEn,enUrl}=require('./en.js');
 const OUT=process.argv[2]; const BASE='https://vndc.622.vn';
 const TODAY=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'});
 const css=fs.readFileSync(path.join(__dirname,'style.css'),'utf8')+`
@@ -14,6 +15,9 @@ const css=fs.readFileSync(path.join(__dirname,'style.css'),'utf8')+`
 @media(max-width:980px){.menu{display:block}}
 .login{min-height:40px;padding:0 18px;margin-left:8px}
 @media(max-width:980px){.bar a.login{display:none!important}}
+.lang{display:inline-grid;place-items:center;min-height:40px;min-width:44px;padding:0 10px;border:1px solid var(--rule);border-radius:6px;font-weight:700;font-size:14px;letter-spacing:.04em;text-decoration:none;color:var(--n8)}
+.lang:hover,.lang:focus-visible{border-color:var(--n6);color:var(--n6)}
+@media(max-width:980px){.bar .lang{margin-left:auto}.bar .lang~.menu{margin-left:8px}}
 .more{margin-top:28px;max-width:820px;display:grid;gap:12px;color:var(--mute);font-size:16px;line-height:1.7}
 .faq{margin-top:28px;display:grid;gap:12px;max-width:880px}
 .faq details{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:0 20px}
@@ -41,8 +45,8 @@ const org={'@type':['Organization','LocalBusiness'],'@id':BASE+'/#org',name:C.na
  knowsAbout:[...S.map(x=>short(x.t)),'Quản lý đầu tư','Đầu tư khởi nghiệp','Phần mềm quản lý doanh nghiệp'],
  description:'Công ty TNHH VND Capital (VND CAPITAL, VNDC) đầu tư, quản lý đầu tư, nắm giữ tài sản và vận hành đa lĩnh vực: viết phần mềm, vận tải, nội thất, xây dựng, phần mềm, bất động sản, tư vấn quản lý, cho thuê máy móc thiết bị.'};
 
-function head({title,desc,canon,ld,img='/img/og-vnd-capital.png'}){return `<!DOCTYPE html>
-<html lang="vi">
+function head({title,desc,canon,ld,img='/img/og-vnd-capital.png',lang='vi',alt}){return `<!DOCTYPE html>
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -50,11 +54,15 @@ function head({title,desc,canon,ld,img='/img/og-vnd-capital.png'}){return `<!DOC
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${BASE}${canon}">
+<link rel="canonical" href="${BASE}${canon}">${alt?`
+<link rel="alternate" hreflang="vi" href="${BASE}${alt.vi}">
+<link rel="alternate" hreflang="en" href="${BASE}${alt.en}">
+<link rel="alternate" hreflang="x-default" href="${BASE}${alt.vi}">`:''}
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VND Capital">
-<meta property="og:locale" content="vi_VN">
+<meta property="og:locale" content="${lang==='en'?'en_US':'vi_VN'}">
+<meta property="og:locale:alternate" content="${lang==='en'?'vi_VN':'en_US'}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${BASE}${canon}">
@@ -84,8 +92,9 @@ const header=`<header>
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="VND Capital, trang chủ"><img src="/img/logo-day-du.png" alt="Công ty TNHH VND Capital" width="1006" height="353"></a>
     <nav aria-label="Mục chính"><a href="/">Trang chủ</a>${links.map(l=>`<a href="${l[0]}">${l[1]}</a>`).join('')}</nav>
+    <a class="lang" href="{{EN}}" hreflang="en" lang="en" title="English">EN</a>
     <a class="btn b-pri login" href="/vnd-viec/" rel="noopener">Đăng nhập</a>
-    <details class="menu"><summary aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="/">Trang chủ</a>${links.map(l=>`<a href="${l[0]}">${l[1]}</a>`).join('')}<a href="/vnd-viec/" rel="noopener">Đăng nhập</a></div></details>
+    <details class="menu"><summary aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="/">Trang chủ</a>${links.map(l=>`<a href="${l[0]}">${l[1]}</a>`).join('')}<a href="/vnd-viec/" rel="noopener">Đăng nhập</a><a href="{{EN}}" hreflang="en" lang="en">English</a></div></details>
   </div>
 </header>
 `;
@@ -93,7 +102,7 @@ const footer=`<footer>
   <div class="wrap fgrid">
     <div><img src="/img/logo-day-du-trang.png" alt="VND Capital" width="1006" height="353" loading="lazy"><p>Công ty TNHH VND Capital<br>Mã số doanh nghiệp ${C.tax}</p></div>
     <div><h4>Lĩnh vực</h4><ul>${S.map(x=>`<li><a href="${url(x)}">${short(x.t)}</a></li>`).join('')}</ul></div>
-    <div><h4>Công ty</h4><ul><li><a href="/#gioi-thieu">Giới thiệu</a></li><li><a href="/#phap-ly">Thông tin pháp lý</a></li><li><a href="/#lien-he">Liên hệ</a></li><li><a href="https://vndhome.622.vn/">VND Home</a></li></ul></div>
+    <div><h4>Công ty</h4><ul><li><a href="/#gioi-thieu">Giới thiệu</a></li><li><a href="/#phap-ly">Thông tin pháp lý</a></li><li><a href="/#lien-he">Liên hệ</a></li><li><a href="https://vndhome.622.vn/">VND Home</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li></ul></div>
     <div><h4>Liên hệ</h4><ul><li><a href="tel:${C.telI}">${C.tel}</a></li><li><a href="mailto:${C.mail}">${C.mail}</a></li><li><a class="map" href="${C.map}" rel="noopener">Xem bản đồ</a></li></ul></div>
   </div>
   <div class="wrap fbot"><span>© ${TODAY.slice(0,4)} Công ty TNHH VND Capital. Bảo lưu mọi quyền.</span><span>vndc.622.vn</span></div>
@@ -109,7 +118,7 @@ const card=x=>`<a class="card" href="${url(x)}"><div class="pic">${scene(x.id)}<
 
 // ---------- trang chủ
 const homeDesc='VND Capital (VNDC), Công ty TNHH VND Capital, MSDN 0202358493: đầu tư và quản lý đầu tư, viết phần mềm theo yêu cầu, cho thuê xe tải, xe container, nội thất VND Home, Kiến Trúc VND, bất động sản, tư vấn quản lý.';
-const home=head({title:'VND Capital (VNDC) | Công ty TNHH VND Capital: đầu tư, quản lý đầu tư, phần mềm',desc:homeDesc,canon:'/',ld:[org,{'@type':'WebSite','@id':BASE+'/#web',name:'VND Capital',alternateName:['VNDC','VNDCapital','Công ty TNHH VND Capital'],url:BASE+'/',inLanguage:'vi',publisher:{'@id':BASE+'/#org'}},{'@type':'ItemList',name:'Lĩnh vực hoạt động của VND Capital',itemListElement:S.map((x,i)=>({'@type':'ListItem',position:i+1,name:short(x.t),url:BASE+url(x)}))}]})+header+`<main>
+const home=head({title:'VND Capital (VNDC) | Công ty TNHH VND Capital: đầu tư, quản lý đầu tư, phần mềm',desc:homeDesc,canon:'/',alt:{vi:'/',en:'/en/'},ld:[org,{'@type':'WebSite','@id':BASE+'/#web',name:'VND Capital',alternateName:['VNDC','VNDCapital','Công ty TNHH VND Capital'],url:BASE+'/',inLanguage:'vi',publisher:{'@id':BASE+'/#org'}},{'@type':'ItemList',name:'Lĩnh vực hoạt động của VND Capital',itemListElement:S.map((x,i)=>({'@type':'ListItem',position:i+1,name:short(x.t),url:BASE+url(x)}))}]})+header.replace(/\{\{EN\}\}/g,'/en/')+`<main>
   <section class="hero" id="trang-chu">
     ${arcs(640)}
     <div class="wrap">
@@ -189,7 +198,7 @@ for(const x of S){
   const ld=[org,{'@type':'Service','@id':BASE+url(x)+'#service',name:x.t,description:x.i,provider:{'@id':BASE+'/#org'},areaServed:'VN',serviceType:short(x.t),url:BASE+url(x)},
    ...(x.f?[{'@type':'FAQPage',mainEntity:x.f.map(q=>({'@type':'Question',name:q[0],acceptedAnswer:{'@type':'Answer',text:q[1]}}))}]:[]),
    {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Trang chủ',item:BASE+'/'},{'@type':'ListItem',position:2,name:'Lĩnh vực',item:BASE+'/#linh-vuc'},{'@type':'ListItem',position:3,name:short(x.t),item:BASE+url(x)}]}];
-  files[x.slug+'/index.html']=head({title,desc,canon:url(x),ld})+header+`<main>
+  files[x.slug+'/index.html']=head({title,desc,canon:url(x),alt:{vi:url(x),en:enUrl(x.id)},ld})+header.replace(/\{\{EN\}\}/g,enUrl(x.id))+`<main>
   <section class="dhero">
     ${arcs(500)}
     <div class="wrap">
@@ -236,8 +245,10 @@ for(const x of S){
 `+footer;
 }
 // ---------- 404
-files['404.html']=head({title:'Không tìm thấy trang | VND Capital',desc:'Trang bạn tìm không có trên website VND Capital.',canon:'/404.html',ld:[org]}).replace('index, follow, max-image-preview:large','noindex')+header+`<main><section class="dhero">${arcs(500)}<div class="wrap"><div><h1>Không tìm thấy trang</h1><p class="lead">Trang này không có hoặc đã được chuyển. Mời anh chị quay lại trang chủ.</p><div class="cta"><a class="btn b-w" href="/">Về trang chủ</a></div></div></div></section></main>
+files['404.html']=head({title:'Không tìm thấy trang | VND Capital',desc:'Trang bạn tìm không có trên website VND Capital.',canon:'/404.html',ld:[org]}).replace('index, follow, max-image-preview:large','noindex')+header.replace(/\{\{EN\}\}/g,'/en/')+`<main><section class="dhero">${arcs(500)}<div class="wrap"><div><h1>Không tìm thấy trang</h1><p class="lead">Trang này không có hoặc đã được chuyển. Mời anh chị quay lại trang chủ.</p><div class="cta"><a class="btn b-w" href="/">Về trang chủ</a></div></div></div></section></main>
 `+footer;
+const EN=buildEn({head,ico,scene,S,C,BASE,TODAY,org,arcs,phone,mailI,check,viUrl:id=>url(S.find(s=>s.id===id)),esc});
+Object.assign(files,EN.files);
 files['style.css']=css;
 files['robots.txt']=`User-agent: *
 Allow: /
@@ -267,10 +278,11 @@ Allow: /
 
 Sitemap: ${BASE}/sitemap.xml
 `;
+const smPairs=[{vi:'/',en:'/en/',pr:'1.0'},...EN.urls.map(u=>Object.assign({pr:'0.8'},u))];
+const alts=u=>`<xhtml:link rel="alternate" hreflang="vi" href="${BASE}${u.vi}"/><xhtml:link rel="alternate" hreflang="en" href="${BASE}${u.en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${BASE}${u.vi}"/>`;
 files['sitemap.xml']=`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>${BASE}/</loc><lastmod>${TODAY}</lastmod><priority>1.0</priority></url>
-${S.map(x=>`<url><loc>${BASE}${url(x)}</loc><lastmod>${TODAY}</lastmod><priority>0.8</priority></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${smPairs.map(u=>['vi','en'].map(l=>`<url><loc>${BASE}${u[l]}</loc><lastmod>${TODAY}</lastmod><priority>${u.pr}</priority>${alts(u)}</url>`).join('\n')).join('\n')}
 </urlset>
 `;
 files['llms.txt']=`# VND Capital (Công ty TNHH VND Capital)
@@ -291,6 +303,10 @@ ${S.map(x=>`- [${x.t}](${BASE}${url(x)}): ${x.s}`).join('\n')}
 ## Thương hiệu thành viên
 - VND Home: thiết kế, thi công nội thất, website https://vndhome.622.vn/
 - Kiến Trúc VND: thiết kế, thi công xây dựng
+
+## English
+VND Capital Company Limited (VNDC), enterprise code ${C.tax}, is a Vietnamese investment and investment management company that also runs custom software development and other businesses. Chairman: ${C.rep}. Email: ${C.mail}. English site: ${BASE}/en/
+${EN.llms}
 `;
 files['site.webmanifest']=JSON.stringify({name:'VND Capital',short_name:'VND Capital',icons:[{src:'/img/icon-192.png',sizes:'192x192',type:'image/png'},{src:'/img/logo-vuong-512.png',sizes:'512x512',type:'image/png'}],theme_color:'#0a2c55',background_color:'#ffffff',display:'browser',start_url:'/'},null,1);
 files['CNAME']='vndc.622.vn\n';
