@@ -4,7 +4,7 @@ const {ico,scene,S}=require('./data.js');
 const {buildEn,enUrl}=require('./en.js');
 const OUT=process.argv[2]; const BASE='https://vndc.622.vn';
 const TODAY=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'});
-const css=fs.readFileSync(path.join(__dirname,'style.css'),'utf8')+`
+const css=fs.readFileSync(path.join(__dirname,'fonts.css'),'utf8').replace(/\s*\n\s*/g,'')+fs.readFileSync(path.join(__dirname,'style.css'),'utf8')+`
 .menu{display:none;margin-left:auto;position:relative}
 .menu summary{list-style:none;cursor:pointer;min-height:44px;min-width:44px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:6px;color:var(--n8)}
 .menu summary::-webkit-details-marker{display:none}
@@ -50,7 +50,7 @@ function head({title,desc,canon,ld,img='/img/og-vnd-capital.png',lang='vi',alt})
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -79,10 +79,9 @@ function head({title,desc,canon,ld,img='/img/og-vnd-capital.png',lang='vi',alt})
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0a2c55">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=${require("crypto").createHash("md5").update(css).digest("hex").slice(0,8)}">
+<link rel="preload" href="/fonts/bevietnampro-latin-d75069.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/montserrat-latin-e56e84.woff2" as="font" type="font/woff2" crossorigin>
+<style>${css}</style>
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':ld}).replace(/</g,'\\u003c')}</script>
 </head>
 <body>
@@ -90,7 +89,7 @@ function head({title,desc,canon,ld,img='/img/og-vnd-capital.png',lang='vi',alt})
 const links=[['/#linh-vuc','Lĩnh vực'],['/#gioi-thieu','Giới thiệu'],['/#phap-ly','Pháp lý'],['/#lien-he','Liên hệ']];
 const header=`<header>
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="VND Capital, trang chủ"><img src="/img/logo-day-du.png" alt="Công ty TNHH VND Capital" width="1006" height="353"></a>
+    <a class="brand" href="/" aria-label="VND Capital, trang chủ"><picture><source srcset="/img/logo-day-du.avif" type="image/avif"><img src="/img/logo-day-du.webp" alt="Công ty TNHH VND Capital" width="300" height="106" fetchpriority="high"></picture></a>
     <nav aria-label="Mục chính"><a href="/">Trang chủ</a>${links.map(l=>`<a href="${l[0]}">${l[1]}</a>`).join('')}</nav>
     <a class="lang" href="{{EN}}" hreflang="en" lang="en" title="English">EN</a>
     <a class="btn b-pri login" href="/vnd-viec/" rel="noopener">Đăng nhập</a>
@@ -100,7 +99,7 @@ const header=`<header>
 `;
 const footer=`<footer>
   <div class="wrap fgrid">
-    <div><img src="/img/logo-day-du-trang.png" alt="VND Capital" width="1006" height="353" loading="lazy"><p>Công ty TNHH VND Capital<br>Mã số doanh nghiệp ${C.tax}</p></div>
+    <div><picture><source srcset="/img/logo-day-du-trang.avif" type="image/avif"><img src="/img/logo-day-du-trang.webp" alt="VND Capital" width="480" height="169" loading="lazy" decoding="async"></picture><p>Công ty TNHH VND Capital<br>Mã số doanh nghiệp ${C.tax}</p></div>
     <div><h4>Lĩnh vực</h4><ul>${S.map(x=>`<li><a href="${url(x)}">${short(x.t)}</a></li>`).join('')}</ul></div>
     <div><h4>Công ty</h4><ul><li><a href="/#gioi-thieu">Giới thiệu</a></li><li><a href="/#phap-ly">Thông tin pháp lý</a></li><li><a href="/#lien-he">Liên hệ</a></li><li><a href="https://vndhome.622.vn/">VND Home</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li></ul></div>
     <div><h4>Liên hệ</h4><ul><li><a href="tel:${C.telI}">${C.tel}</a></li><li><a href="mailto:${C.mail}">${C.mail}</a></li><li><a class="map" href="${C.map}" rel="noopener">Xem bản đồ</a></li></ul></div>
@@ -130,7 +129,7 @@ const home=head({title:'VND Capital (VNDC) | Công ty TNHH VND Capital: đầu t
           <a class="btn b-wo" href="${C.zalo}" rel="noopener">Nhắn Zalo ${C.tel}</a>
         </div>
       </div>
-      <div class="emblem"><img src="/img/logo-tron-trang.png" alt="" width="585" height="600"></div>
+      <div class="emblem"><picture><source srcset="/img/logo-tron-trang.avif" type="image/avif"><img src="/img/logo-tron-trang.webp" alt="" width="400" height="410" decoding="async"></picture></div>
     </div>
   </section>
   <div class="quick"><div class="wrap"><nav class="qbox" aria-label="Truy cập nhanh lĩnh vực">${S.map(x=>`<a href="${url(x)}"><span class="qi">${ico(x.ic)}</span>${x.q}</a>`).join('')}</nav></div></div>
@@ -147,7 +146,7 @@ const home=head({title:'VND Capital (VNDC) | Công ty TNHH VND Capital: đầu t
     <div class="wrap">
       <div class="aimg">
         <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".12"><circle cx="250" cy="200" r="180" stroke-width="30"/><circle cx="250" cy="200" r="230" stroke-width="1.5"/><circle cx="250" cy="200" r="130" stroke-width="1.5"/></g></svg>
-        <img src="/img/logo-day-du-trang.png" alt="Logo Công ty TNHH VND Capital" width="1006" height="353" loading="lazy">
+        <picture><source srcset="/img/logo-day-du-trang.avif" type="image/avif"><img src="/img/logo-day-du-trang.webp" alt="Logo Công ty TNHH VND Capital" width="480" height="169" loading="lazy" decoding="async"></picture>
       </div>
       <div>
         <p class="over">Về chúng tôi</p>

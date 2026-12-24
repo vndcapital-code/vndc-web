@@ -55,7 +55,7 @@ function buildEn(h){
  const links=[['/en/#services','Services'],['/en/#about','About'],['/en/#legal','Company'],['/en/#contact','Contact']];
  const header=vi=>`<header>
   <div class="wrap bar">
-    <a class="brand" href="/en/" aria-label="VND Capital, home"><img src="/img/logo-day-du.png" alt="VND Capital Company Limited" width="1006" height="353"></a>
+    <a class="brand" href="/en/" aria-label="VND Capital, home"><picture><source srcset="/img/logo-day-du.avif" type="image/avif"><img src="/img/logo-day-du.webp" alt="VND Capital Company Limited" width="300" height="106" fetchpriority="high"></picture></a>
     <nav aria-label="Main"><a href="/en/">Home</a>${links.map(l=>`<a href="${l[0]}">${l[1]}</a>`).join('')}</nav>
     ${langLink(vi)}
     <a class="btn b-pri login" href="/vnd-viec/" rel="noopener">Staff login</a>
@@ -65,7 +65,7 @@ function buildEn(h){
 `;
  const footer=`<footer>
   <div class="wrap fgrid">
-    <div><img src="/img/logo-day-du-trang.png" alt="VND Capital" width="1006" height="353" loading="lazy"><p>VND Capital Company Limited<br>Enterprise code ${C.tax}</p></div>
+    <div><picture><source srcset="/img/logo-day-du-trang.avif" type="image/avif"><img src="/img/logo-day-du-trang.webp" alt="VND Capital" width="480" height="169" loading="lazy" decoding="async"></picture><p>VND Capital Company Limited<br>Enterprise code ${C.tax}</p></div>
     <div><h4>Services</h4><ul>${X.map(x=>`<li><a href="${enUrl(x.id)}">${short(x.t)}</a></li>`).join('')}</ul></div>
     <div><h4>Company</h4><ul><li><a href="/en/#about">About</a></li><li><a href="/en/#legal">Company information</a></li><li><a href="/en/#contact">Contact</a></li><li><a href="https://vndhome.622.vn/">VND Home</a></li><li><a href="/" hreflang="vi" lang="vi">Tiếng Việt</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="tel:${C.telI}">+84 78 555 2222</a></li><li><a href="mailto:${C.mail}">${C.mail}</a></li><li><a class="map" href="${C.map}" rel="noopener">View map</a></li></ul></div>
@@ -96,7 +96,7 @@ function buildEn(h){
           <a class="btn b-wo" href="${C.zalo}" rel="noopener">Zalo +84 78 555 2222</a>
         </div>
       </div>
-      <div class="emblem"><img src="/img/logo-tron-trang.png" alt="" width="585" height="600"></div>
+      <div class="emblem"><picture><source srcset="/img/logo-tron-trang.avif" type="image/avif"><img src="/img/logo-tron-trang.webp" alt="" width="400" height="410" decoding="async"></picture></div>
     </div>
   </section>
   <div class="quick"><div class="wrap"><nav class="qbox" aria-label="Quick links to our businesses">${X.map(x=>`<a href="${enUrl(x.id)}"><span class="qi">${ico(x.ic)}</span>${x.q}</a>`).join('')}</nav></div></div>
@@ -113,7 +113,7 @@ function buildEn(h){
     <div class="wrap">
       <div class="aimg">
         <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".12"><circle cx="250" cy="200" r="180" stroke-width="30"/><circle cx="250" cy="200" r="230" stroke-width="1.5"/><circle cx="250" cy="200" r="130" stroke-width="1.5"/></g></svg>
-        <img src="/img/logo-day-du-trang.png" alt="VND Capital Company Limited logo" width="1006" height="353" loading="lazy">
+        <picture><source srcset="/img/logo-day-du-trang.avif" type="image/avif"><img src="/img/logo-day-du-trang.webp" alt="VND Capital Company Limited logo" width="480" height="169" loading="lazy" decoding="async"></picture>
       </div>
       <div>
         <p class="over">About us</p>
